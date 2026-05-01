@@ -1,0 +1,39 @@
+dbt_freenow:
+  target: dev  
+  outputs:
+
+    dev:
+      dataset: freenow_raw
+      job_execution_timeout_seconds: 1200
+      job_retries: 1
+      keyfile: C:\Users\jainp\keys\freenow-bigquery-test-e8d4c83c5d39.json
+      location: EU
+      method: service-account
+      priority: interactive
+      project: freenow-bigquery-test
+      threads: 10
+      type: bigquery
+
+    staging:
+      dataset: freenow_curated
+      job_execution_timeout_seconds: 1200
+      job_retries: 1
+      keyfile: C:\Users\jainp\keys\freenow-bigquery-test-e8d4c83c5d39.json
+      location: EU
+      method: service-account
+      priority: interactive
+      project: freenow-bigquery-test
+      threads: 10
+      type: bigquery
+
+    prod:
+      dataset: freenow_reporting
+      job_execution_timeout_seconds: 1200
+      job_retries: 1
+      keyfile: C:\Users\jainp\keys\freenow-bigquery-test-e8d4c83c5d39.json
+      location: EU
+      method: service-account
+      priority: interactive
+      project: freenow-bigquery-test
+      threads: 10
+      type: bigquery

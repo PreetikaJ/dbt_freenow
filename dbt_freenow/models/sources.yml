@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: freenow_raw
+    database: freenow-bigquery-test
+    schema: freenow_raw
+    tables: 
+      - name: freenow_bookings_raw
+      - name: freenow_drivers_raw
+      - name: freenow_offers_raw
+
+  - name: freenow_curated
+    database: freenow-bigquery-test
+    schema: freenow_curated
+    tables: 
+      - name: freenow_bookings
+      - name: freenow_drivers
+      - name: freenow_offers

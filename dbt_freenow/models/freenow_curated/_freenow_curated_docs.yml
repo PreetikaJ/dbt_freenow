@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: freenow_bookings
+    description: "dbt model for bookings dataset."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: booking_id
+        description: "Unique booking ID."
+        tests:
+          - unique
+          - not_null
+      - name: booking_date
+        description: "Date when the booking was made by the passenger."
+      - name: booking_status
+        description: "Latest status of the booking."
+      - name: driver_id
+        description: "Id of the driver who accepted the booking."
+      - name: estimated_route_fare
+        description: "Estimated fare in Euros, based on the distance between pick-up and destination."
+
+  - name: freenow_drivers
+    description: "dbt model for drivers dataset."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: driver_id
+        description: "Unique driver ID."
+        tests:
+          - unique
+          - not_null
+      - name: country
+        description: "Country where the driver operates."
+      - name: driver_rating
+        description: "The average rating of the driver."
+      - name: rating_count
+        description: "Number of ratings."
+      - name: date_registration
+        description: "The date when the user was activated in FREENOW."
+      - name: receive_marketing
+        description: "Takes one of two values, True if the driver accepted to receive marketing and campaign communications and False, if not ."
+
+  - name: freenow_offers
+    description: "dbt model for offers dataset."
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: offer_id
+        description: "Unique offer ID."
+        tests:
+          - unique
+          - not_null
+      - name: creation_timestamp
+        description: "Timestamp of when the offer was created."
+      - name: booking_id
+        description: "Id of the booking that generated this offer."
+      - name: driver_id
+        description: "Id of the driver who received this offer."
+      - name: route_distance
+        description: "Distance in meters between driver location and passenger pickup point."
+      - name: offer_state
+        description: "The state of the offer. Can be ACCEPTED or CANCELED."
+      - name: driver_read_receipt
+        description: "Flag that indicates if the Offer was acknowledged by the Driver or not. If it is true it means that the Driver received the Offer and interacted with it."
