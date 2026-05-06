@@ -6,7 +6,7 @@ dbt_freenow:
       dataset: freenow_raw
       job_execution_timeout_seconds: 1200
       job_retries: 1
-      keyfile: C:\Users\jainp\keys\freenow-bigquery-test-e8d4c83c5d39.json
+      keyfile: YOUR JSON KEY
       location: EU
       method: service-account
       priority: interactive
@@ -18,7 +18,7 @@ dbt_freenow:
       dataset: freenow_curated
       job_execution_timeout_seconds: 1200
       job_retries: 1
-      keyfile: C:\Users\jainp\keys\freenow-bigquery-test-e8d4c83c5d39.json
+      keyfile: YOUR JSON KEY
       location: EU
       method: service-account
       priority: interactive
@@ -30,7 +30,7 @@ dbt_freenow:
       dataset: freenow_reporting
       job_execution_timeout_seconds: 1200
       job_retries: 1
-      keyfile: C:\Users\jainp\keys\freenow-bigquery-test-e8d4c83c5d39.json
+      keyfile: YOUR JSON KEY
       location: EU
       method: service-account
       priority: interactive
